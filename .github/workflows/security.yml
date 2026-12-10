@@ -174,3 +174,44 @@ jobs:
           name: jest-report
           path: jest-report.json
           if-no-files-found: warn
+
+
+  MutationTests:
+    name: Mutation Testing
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22.24.0"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Execute mutation tests
+        shell: bash
+        run: |
+          export APP_DB="$PWD/stryker-mutation.db"
+          export JWT_SECRET="$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")"
+
+          npm run seed
+
+          start=$(grep -n '^function requireAuth' server.js | cut -d: -f1)
+          end=$(grep -n '^function canViewClaim' server.js | cut -d: -f1)
+          end=$((end + 2))
+
+          npx stryker run --mutate "server.js:${start}-${end}"
+
+      - name: Upload mutation reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: mutation-reports
+          path: reports/mutation/
+          if-no-files-found: warn

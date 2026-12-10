@@ -1,0 +1,17 @@
+{
+    "packageManager": "npm",
+    "testRunner": "jest",
+    "coverageAnalysis": "perTest",
+    "reporters": ["html", "clear-text", "progress", "json"],
+    "concurrency": 1,
+    "mutate": ["server.js"],
+    "jest": {
+        "config": {
+            "testMatch": [
+                "**/horizontal-access.test.js",
+                "**/vertical-access.test.js",
+                "**/unauthenticated-access.test.js"
+            ]
+        }
+    }
+}
