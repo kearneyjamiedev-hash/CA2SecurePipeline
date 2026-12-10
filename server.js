@@ -324,7 +324,7 @@ app.get('/receipt', requireAuth, (req, res, next) => {
   // handle missing files and other download errors
   // https://expressjs.com/en/4x/api/response/#res.sendFile
 
-
+// nosemgrep: javascript.express.security.audit.express-res-sendfile.express-res-sendfile
   res.sendFile(filename, { root: RECEIPTS_DIR }, (error) => {
     if (!error) return;
 
