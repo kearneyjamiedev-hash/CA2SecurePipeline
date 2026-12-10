@@ -20,13 +20,14 @@ const cookieParser = require('cookie-parser');
 const jwt = require('jsonwebtoken');
 const path = require('path');
 const Database = require('better-sqlite3');
+const databasePath = process.env.APP_DB || path.join(__dirname, 'expenses.db');
 
 // specifically imports the apps verify password function from the passwords.js file
 const { verifyPassword } = require('./passwords');
 const app = express();
 
 // opens the database, creatse if it doesn't exist
-const db = new Database(path.join(__dirname, 'expenses.db'));
+const db = new Database(databasePath);
 
 // retrieve JWT secret from an environment variable rather than in the source code
 const JWT_SECRET = process.env.JWT_SECRET;
@@ -500,6 +501,11 @@ app.use((error, req, res, next) => {
   res.status(500).send('Internal server error');
 });
 
+if(require.main === module){
 // start the application on localhost only
-app.listen(3000, '127.0.0.1', () =>
+  app.listen(3000, '127.0.0.1', () =>
   console.log('Meridian Expenses on http://127.0.0.1:3000'));
+
+}
+
+module.exports = app;
