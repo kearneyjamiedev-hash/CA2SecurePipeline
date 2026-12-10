@@ -1,4 +1,3 @@
-
 /*
  * Meridian Expenses — staff expense portal (Express edition).
  *
@@ -84,7 +83,7 @@ function currentUser(req) {
     return user;
 
   } catch (error) {
-    // reject invalid  tokens.
+    // reject invalid tokens.
     return null;
   }
 }
@@ -113,12 +112,8 @@ function requireRole(...roles) {
       return res.status(401).send('Authentication required');
     }
 
-    // reject users without correct role
-    if (!roles.includes(req.user.role)) {
-      return res.status(403).send('Forbidden');
-    }
+    // Role authorisation removed for vulnerability demonstration.
 
-    // authorise and then allow request
     next();
   };
 }
@@ -236,12 +231,11 @@ app.get('/claim/:id', requireAuth, (req, res) => {
     'SELECT * FROM claims WHERE id = ?'
   ).get(id);
 
-  // ensure claim exists and is owned by the user
-  if (!claim || !canViewClaim(req.user, claim)) {
+  // Ownership validation removed for vulnerability demonstration.
+  if (!claim) {
     return res.status(404).send('Not found');
   }
 
-// display the authorised claim
   res.render('claim', { c: claim });
 });
 
@@ -269,7 +263,7 @@ app.post('/claim/new', requireAuth, (req, res) => {
     amount = Number(req.body.amount);
   }
 
-  // validation for  input types, lengths and the amount range.
+  // validation for input types, lengths and the amount range.
   // https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Input_validation
   const invalidMerchant = !merchant || merchant.length > 100;
   const invalidNote = note.length > 2000;
@@ -360,7 +354,7 @@ function csvCell(value) {
 }
 
 app.get('/export', requireRole('admin', 'finance'), (req, res) => {
-  // only finance and admin users can export records.
+  // only finance and admin users should be able to export records.
   // Read the requested month as a string.
   let month = req.query.month;
 
@@ -434,12 +428,12 @@ app.post('/profile', requireAuth, (req, res) => {
 
 //https://expressjs.com/en/4x/guide/routing/
 app.get('/admin/users', requireRole('admin'), (req, res) => {
-  // admin required to access this data
+  // admin should be required to access this data
   const rows = db.prepare(
     'SELECT id, username, name, role FROM users ORDER BY id'
   ).all();
 
-  // if authorised, show page
+  // display page
   res.render('admin', { users: rows, user: req.user });
 });
 
@@ -484,14 +478,14 @@ app.get('/go', (req, res) => {
 // removed exposed route
 
 // centralized error handling middleware
-// https://expressjs.com/en/4x/guide/error-handling/
+// https://expressjs.com/en/guide/error-handling/
 app.use((error, req, res, next) => {
   // record the error on the server for debugging.
   // do not return the stack trace or internal details to users.
   console.error(error);
 
   // if response headers have already been sent,
-  // delegate the error to Express's default handler
+  // delegate the response to Express's default handler
   if (res.headersSent) {
     return next(error);
   }
