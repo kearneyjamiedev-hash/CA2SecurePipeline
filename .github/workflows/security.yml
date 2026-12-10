@@ -62,7 +62,7 @@ jobs:
           if-no-files-found: warn
 
 
-    Gitleaks:
+  Gitleaks:
     name: Gitleaks Secret Detection
     runs-on: ubuntu-latest
 
