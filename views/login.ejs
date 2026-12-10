@@ -1,0 +1,10 @@
+<%- include('layout') %>
+<h1>Sign in</h1>
+<%# F-14: Escape the error message to prevent reflected XSS. %>
+<%# Reference: https://ejs.co/docs/#escaped-vs-unescaped-output %>
+<% if (error) { %><p class="err"><%= error %></p><% } %>
+<form method="post" action="/login">
+  <p><input name="username" placeholder="username" autofocus></p>
+  <p><input name="password" type="password" placeholder="password"></p>
+  <p><button>Sign in</button></p>
+</form></body></html>
