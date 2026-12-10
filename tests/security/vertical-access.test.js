@@ -22,7 +22,11 @@ describe('Expense app access tests', () => {
             .get('/admin/users');
 
         expect(response.status).toBe(403);
+        expect(response.text).not.toContain('Rob Smith');
+        expect(response.text).not.toContain('Ada Chen');
+        expect(response.text).not.toContain('System Admin');
     });
+
     //test 2
     test('Finance cannot access admin page', async () => {
         const agent = request.agent(app);
@@ -42,6 +46,9 @@ describe('Expense app access tests', () => {
             .get('/admin/users');
 
         expect(response.status).toBe(403);
+        expect(response.text).not.toContain('Jane Doe');
+        expect(response.text).not.toContain('Rob Smith');
+        expect(response.text).not.toContain('System Admin');
     });
 
     //test 3
@@ -63,6 +70,10 @@ describe('Expense app access tests', () => {
             .get('/admin/users');
 
         expect(response.status).toBe(200);
+        expect(response.text).toContain('Jane Doe');
+        expect(response.text).toContain('Rob Smith');
+        expect(response.text).toContain('Ada Chen');
+        expect(response.text).toContain('System Admin');
     });
 
     //test 4
@@ -84,8 +95,13 @@ describe('Expense app access tests', () => {
             .get('/export');
 
         expect(response.status).toBe(403);
+        expect(response.text).not.toContain('Dublin Coach');
+        expect(response.text).not.toContain('Aer Lingus');
+        expect(response.text).not.toContain('Tesco');
+        expect(response.text).not.toContain('Hotel Riu');
+        expect(response.text).not.toContain('Amazon');
     });
-    
+
     //test 5
     test('Finance can export expenses', async () => {
         const agent = request.agent(app);
@@ -105,6 +121,12 @@ describe('Expense app access tests', () => {
             .get('/export');
 
         expect(response.status).toBe(200);
+        expect(response.headers['content-type']).toContain('text/csv');
+        expect(response.text).toContain('Dublin Coach');
+        expect(response.text).toContain('Aer Lingus');
+        expect(response.text).toContain('Tesco');
+        expect(response.text).toContain('Hotel Riu');
+        expect(response.text).toContain('Amazon');
     });
 
     //test 6
@@ -126,5 +148,11 @@ describe('Expense app access tests', () => {
             .get('/export');
 
         expect(response.status).toBe(200);
+        expect(response.headers['content-type']).toContain('text/csv');
+        expect(response.text).toContain('Dublin Coach');
+        expect(response.text).toContain('Aer Lingus');
+        expect(response.text).toContain('Tesco');
+        expect(response.text).toContain('Hotel Riu');
+        expect(response.text).toContain('Amazon');
     });
 });
