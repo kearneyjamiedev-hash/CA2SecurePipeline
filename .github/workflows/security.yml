@@ -128,7 +128,7 @@ jobs:
         run: npm ci
 
       - name: Execute audit signatures
-        run: npm audit signatures --json > npm-signatures-report.json
+        run: npm audit signatures --prefer-online --json > npm-signatures-report.json
 
       - name: Upload npm audit signatures report
         if: always()
