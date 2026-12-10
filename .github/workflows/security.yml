@@ -139,7 +139,7 @@ jobs:
           if-no-files-found: warn
 
 
-    SecurityTests:
+  SecurityTests:
     name: Custom Security Tests
     runs-on: ubuntu-latest
 
