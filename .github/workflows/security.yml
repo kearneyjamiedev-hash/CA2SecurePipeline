@@ -38,3 +38,17 @@ jobs:
           name: ESLint-report
           path: ESLint-report.json
           if-no-files-found: warn
+  
+  Semgrep:
+    name: Semgrep SAST
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Install Semgrep
+        run: pipx install semgrep==1.189.0
+
+      - name: Execute Semgrep
+        run: semgrep scan --config p/javascript --metrics=off --error --json --output=semgrep-report.json
